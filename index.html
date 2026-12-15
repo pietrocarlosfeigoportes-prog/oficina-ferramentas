@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Ferramentas — Orkan</title>
+<style>
+:root{
+  --navy:#013A70; --brand-dark:#026CB6; --brand-light:#0096D6; --brand-green:#7AC143;
+  --bg:#FFFFFF; --card:#FFFFFF; --text:#020817; --muted:#64748B; --border:#E2E8F0;
+  --btn:#035FB5; --btn-text:#FFFFFF; --primary-text:#035FB5; --header:#013A70;
+  --header-border:transparent; --orkan-blue:#0092D6; --orkan-green:#7EC440;
+  --orkan-green-dark:#60992E; --orkan-gray:#606062; --chip-bg:#FFFFFF;
+  --nav-off-bg:#FFFFFF; --nav-off-fg:#013A70; --pre-bg:#F4F4F5;
+  --pedido:#2563EB; --pedido-bg:#DBEAFE; --bancada:#6D28D9; --bancada-bg:#F3EEFC;
+  --teste:#B45309; --teste-bg:#FBF3E6; --man:#0E7490; --man-bg:#E8F4F7;
+  --os:#035FB5; --os-bg:#EEF3FC; --outro:#5F6062; --outro-bg:#F4F4F5;
+  --ret-bg:#F8EAEA; --ret:#C24141; --dev-bg:#EEF7E6; --dev:#60992E;
+}
+html[data-tema="escuro"]{
+  --bg:#121212; --card:#1A1A1A; --text:#EBEBEB; --muted:#A6A6A6; --border:#333333;
+  --btn:#0374DD; --primary-text:#2590F4; --header:#0A0A0A;
+  --header-border:rgba(0,150,214,.15); --orkan-blue:#1FB4F9; --orkan-green:#95CF63;
+  --orkan-green-dark:#76BC38; --orkan-gray:#999999; --navy:#EBEBEB;
+  --chip-bg:#1A1A1A; --nav-off-bg:#1A1A1A; --nav-off-fg:#EBEBEB; --pre-bg:#0A0A0A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:Segoe UI,Arial,sans-serif;font-size:15px}
+header{background:var(--header);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--header-border);box-shadow:inset 0 -3px 0 var(--brand-green)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.logo{font-weight:800;letter-spacing:.08em;font-size:18px}
+.logo span{color:var(--brand-light)}
+header h1{margin:0;font-size:16px;font-weight:600}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;background:#ffffff22;border:1px solid #ffffff44;padding:4px 10px;border-radius:999px}
+.tema-btn{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:16px;color:var(--primary-text)}
+html[data-tema="escuro"] h2{color:var(--orkan-blue)}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--card);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-light);border-color:var(--brand-dark)}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nav button,.btn{background:var(--btn);color:var(--btn-text);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+.nav button.off{background:var(--nav-off-bg);color:var(--nav-off-fg);border:1px solid var(--border)}
+.btn.sec{background:var(--card);color:var(--primary-text);border:1px solid var(--border)}
+.btn.ok{background:var(--orkan-green-dark);color:#fff}
+.btn.warn{background:var(--orkan-gray);color:#fff}
+.btn.danger{background:#C24141;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--chip-bg);border-radius:999px;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--text)}
+.chip.on{outline:2px solid var(--btn)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600}
+.item{border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;background:var(--card)}
+.muted{color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--border);text-align:left;padding:8px;vertical-align:top}
+th{color:var(--primary-text);font-weight:650}
+.login-box{max-width:420px;margin:8vh auto}
+pre{background:var(--pre-bg);padding:10px;border-radius:8px;overflow:auto;border:1px solid var(--border);color:var(--text);font-size:12px}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#020817}
+  header,.wrap,.foot{display:none!important}
+  #printArea{display:block;padding:24px;font-size:14px;color:#020817}
+  #printArea h1{color:#026CB6;letter-spacing:.08em}
+  #printArea h2{color:#013A70}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">ORKAN <span>·</span></div><h1>Ferramentas</h1></div>
+  <div class="header-right">
+    <div id="topMeta" class="pill">só este PC</div>
+    <button type="button" class="tema-btn" id="btnTema">Tema escuro</button>
+  </div>
+</header>
+<div id="telaLogin" class="wrap">
+  <div class="card login-box">
+    <h2>Entrar</h2>
+    <p class="muted">Primeiro acesso: o nome e o PIN viram o primeiro login.</p>
+    <label>Nome</label><input id="loginNome" autocomplete="username">
+    <label>PIN (mín. 3)</label><input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password">
+    <p id="loginMsg" class="muted"></p>
+    <p><button class="btn" id="btnEntrar">Entrar</button></p>
+  </div>
+  <div class="foot">sistema carregou — pode entrar</div>
+</div>
+<div id="telaApp" class="wrap hide">
+  <div class="nav" id="nav"></div>
+  <div id="view"></div>
+  <p class="muted"><button class="btn sec" id="btnSair">Sair</button></p>
+</div>
+<div id="printArea"></div>
+<script>
+const KEY="ferramentas_emp_v2";
+const CLOUD_KEY="ferramentas_emp_cloud_v1";
+const TEMA_KEY="ferramentas_emp_tema_v1";
+const FINS={
+  pedido:{id:"pedido",nome:"Pedido",fg:"#2563EB",bg:"#DBEAFE"},
+  bancada:{id:"bancada",nome:"Bancada",fg:"#6D28D9",bg:"#F3EEFC"},
+  teste:{id:"teste",nome:"Teste",fg:"#B45309",bg:"#FBF3E6"},
+  manutencao:{id:"manutencao",nome:"Manutenção",fg:"#0E7490",bg:"#E8F4F7"},
+  os:{id:"os",nome:"OS",fg:"#035FB5",bg:"#EEF3FC"},
+  outro:{id:"outro",nome:"Outro",fg:"#5F6062",bg:"#F4F4F5"}
+};
+let db, cloud, sessao=null, aba="saida", poll=null, finSel="bancada";
+
+function loadTema(){
+  let t="claro";
+  try{t=localStorage.getItem(TEMA_KEY)||"claro"}catch(e){}
+  if(t!=="escuro") t="claro";
+  document.documentElement.setAttribute("data-tema",t);
+  const b=document.getElementById("btnTema");
+  if(b) b.textContent=t==="escuro"?"Tema claro":"Tema escuro";
+}
+document.getElementById("btnTema").onclick=()=>{
+  const atual=document.documentElement.getAttribute("data-tema")==="escuro"?"escuro":"claro";
+  const prox=atual==="escuro"?"claro":"escuro";
+  try{localStorage.setItem(TEMA_KEY,prox)}catch(e){}
+  loadTema();
+};
+function load(){
+  try{db=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){db=null}
+  db=norm(db);
+  try{cloud=JSON.parse(localStorage.getItem(CLOUD_KEY)||"null")}catch(e){cloud=null}
+  cloud=cloud&&cloud.url&&cloud.anon&&cloud.sala?{url:cloud.url,anon:cloud.anon,sala:cloud.sala}:{url:"",anon:"",sala:""};
+}
+function norm(d){
+  d=d&&typeof d==="object"?d:{};
+  return{
+    users:Array.isArray(d.users)?d.users:[],
+    pessoas:Array.isArray(d.pessoas)?d.pessoas:[],
+    ferramentas:Array.isArray(d.ferramentas)?d.ferramentas:[],
+    emprestimos:Array.isArray(d.emprestimos)?d.emprestimos:[],
+    updatedAt:d.updatedAt||0
+  };
+}
+function save(push){
+  db.updatedAt=Date.now();
+  localStorage.setItem(KEY,JSON.stringify(db));
+  if(push!==false) nuvemEnviar();
+  pill();
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function slug(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_-]/g,"")}
+function nowISO(){return new Date().toISOString()}
+function fmt(iso){
+  if(!iso) return "—";
+  const d=new Date(iso);
+  if(isNaN(d)) return "—";
+  return d.toLocaleString("pt-BR");
+}
+function fin(id){return FINS[id]||FINS.outro}
+function badgeFin(id){const f=fin(id);return `<span class="badge" style="background:${f.bg};color:${f.fg}">${f.nome}</span>`}
+function pill(){
+  const el=document.getElementById("topMeta");
+  if(!cloud.url||!cloud.anon||!cloud.sala) el.textContent="só este PC";
+  else el.textContent="nuvem · "+cloud.sala+(sessao?" · "+sessao.nome:"");
+}
+function headers(){
+  return {
+    apikey:cloud.anon,
+    Authorization:"Bearer "+cloud.anon,
+    "Content-Type":"application/json",
+    Prefer:"return=representation,resolution=merge-duplicates"
+  };
+}
+function restUrl(){
+  if(!cloud.url||!cloud.anon||!cloud.sala) return "";
+  return cloud.url.replace(/\/$/,"")+"/rest/v1/orkan_ferramentas";
+}
+async function nuvemEnviar(){
+  const base=restUrl();
+  if(!base) return;
+  try{
+    await fetch(base,{
+      method:"POST",
+      headers:headers(),
+      body:JSON.stringify({sala:cloud.sala,dados:db,updated_at:db.updatedAt})
+    });
+  }catch(e){}
+}
+async function nuvemPuxar(){
+  const base=restUrl();
+  if(!base) return;
+  try{
+    const r=await fetch(base+"?sala=eq."+encodeURIComponent(cloud.sala)+"&select=dados,updated_at",{headers:headers()});
+    if(!r.ok) return;
+    const rows=await r.json();
+    if(!Array.isArray(rows)||!rows.length){ nuvemEnviar(); return; }
+    const remote=norm(rows[0].dados);
+    remote.updatedAt=rows[0].updated_at||remote.updatedAt||0;
+    if(remote.updatedAt>db.updatedAt){
+      db=remote;
+      localStorage.setItem(KEY,JSON.stringify(db));
+      if(sessao) render();
+    }else if(db.updatedAt>(remote.updatedAt||0)){
+      nuvemEnviar();
+    }
+  }catch(e){}
+}
+function addPessoaNome(nome){
+  nome=String(nome||"").trim();
+  if(!nome) return "";
+  const low=nome.toLowerCase();
+  if(!db.pessoas.some(p=>p.nome.toLowerCase()===low)) db.pessoas.push({id:uid(),nome});
+  return nome;
+}
+function proxNumero(){
+  const n=db.emprestimos.reduce((m,e)=>{
+    const x=parseInt(String(e.numero||"").replace(/\D/g,""),10);
+    return isNaN(x)?m:Math.max(m,x);
+  },0)+1;
+  return "EMP-"+String(n).padStart(4,"0");
+}
+function atrasado(e){
+  if(e.status!=="aberto"||!e.dataPrevista) return false;
+  return new Date(e.dataPrevista).getTime()<Date.now();
+}
+document.getElementById("btnEntrar").onclick=()=>{
+  const nome=document.getElementById("loginNome").value.trim();
+  const pin=document.getElementById("loginPin").value.trim();
+  const msg=document.getElementById("loginMsg");
+  msg.textContent="";
+  if(!nome||pin.length<3){msg.textContent="Informe nome e PIN com no mínimo 3 caracteres.";return}
+  if(!db.users.length){
+    db.users.push({id:uid(),nome,pin});
+    addPessoaNome(nome); save(); entrar({nome}); return;
+  }
+  const u=db.users.find(x=>x.nome.toLowerCase()===nome.toLowerCase()&&x.pin===pin);
+  if(!u){msg.textContent="Nome ou PIN não conferem.";return}
+  entrar(u);
+};
+function entrar(u){
+  sessao={id:u.id,nome:u.nome};
+  document.getElementById("telaLogin").classList.add("hide");
+  document.getElementById("telaApp").classList.remove("hide");
+  if(poll) clearInterval(poll);
+  nuvemPuxar();
+  poll=setInterval(nuvemPuxar,5000);
+  render();
+}
+document.getElementById("btnSair").onclick=()=>{
+  sessao=null;
+  if(poll){clearInterval(poll);poll=null}
+  document.getElementById("telaApp").classList.add("hide");
+  document.getElementById("telaLogin").classList.remove("hide");
+  document.getElementById("loginPin").value="";
+  pill();
+};
+const ABAS=[["saida","Empréstimos"],["hist","Histórico"],["atrasos","Atrasos"],["ferramentas","Ferramentas"],["pessoas","Pessoas"],["users","Usuários"],["backup","Backup"],["nuvem","Ligar PCs"]];
+function render(){
+  pill();
+  document.getElementById("nav").innerHTML=ABAS.map(([id,n])=>`<button class="${aba===id?"":"off"}" data-aba="${id}">${n}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{aba=b.dataset.aba;render()});
+  const v=document.getElementById("view");
+  if(aba==="saida") v.innerHTML=viewSaida();
+  else if(aba==="hist") v.innerHTML=viewHist();
+  else if(aba==="atrasos") v.innerHTML=viewAtrasos();
+  else if(aba==="ferramentas") v.innerHTML=viewFerr();
+  else if(aba==="pessoas") v.innerHTML=viewPessoas();
+  else if(aba==="users") v.innerHTML=viewUsers();
+  else if(aba==="backup") v.innerHTML=viewBackup();
+  else v.innerHTML=viewNuvem();
+  bindView();
+}
+function chipsFin(sel){
+  return Object.values(FINS).map(f=>`<button type="button" class="chip ${sel===f.id?"on":""}" data-fin="${f.id}" style="background:${f.bg};color:${f.fg}">${f.nome}</button>`).join("");
+}
+function viewSaida(){
+  const abertos=db.emprestimos.filter(e=>e.status==="aberto").sort((a,b)=>(b.dataSaida||"").localeCompare(a.dataSaida||""));
+  return `<div class="card"><h2>Nova saída</h2>
+    <div class="row"><div><label>Ferramenta</label>
+      <input id="fNome" list="listaFerr" placeholder="Nome da ferramenta">
+      <datalist id="listaFerr">${db.ferramentas.map(t=>`<option value="${esc(t.nome)}">`).join("")}</datalist>
+    </div><div><label>Código (opcional)</label><input id="fCod" placeholder="PN / código"></div></div>
+    <label>Quem pegou (obrigatório)</label>
+    <div class="chips" id="chipsPessoas">${db.pessoas.map(p=>`<button type="button" class="chip" data-p="${esc(p.nome)}">${esc(p.nome)}</button>`).join("")||`<span class="muted">Nenhuma pessoa ainda</span>`}</div>
+    <input id="fPessoa" placeholder="Nome de quem levou">
+    <label>Finalidade</label><div class="chips" id="chipsFin">${chipsFin(finSel)}</div>
+    <div id="blocoPrazo" class="${finSel==="pedido"?"hide":""}"><label>Prazo (dias)</label><input id="fPrazo" type="number" min="1" value="1"></div>
+    <div class="row"><div><label>Local / setor</label><input id="fLocal"></div>
+      <div><label>Estado na saída</label><select id="fEstado"><option>Bom</option><option>Regular</option><option>Ruim</option></select></div></div>
+    <label>Observação</label><textarea id="fObs"></textarea>
+    <p><button class="btn" id="btnRegistrar">Registrar</button></p><p class="muted" id="msgSaida"></p></div>
+    <div class="card"><h2>Em aberto</h2>${abertos.length?abertos.map(cardEmp).join(""):`<p class="muted">Nenhum empréstimo em aberto.</p>`}</div>`;
+}
+function cardEmp(e){
+  const atraso=atrasado(e)?` <span class="badge" style="background:var(--ret-bg);color:var(--ret)">Atraso</span>`:"";
+  const acoes=e.status==="aberto"?`<p><button class="btn ok" data-dev="${e.id}">Devolver</button> <button class="btn warn" data-disp="${e.id}">Dispensar</button></p>`:"";
+  return `<div class="item"><strong>${esc(e.numero)}</strong> ${badgeFin(e.finalidade)} ${atraso}<br>
+    <span>${esc(e.ferramentaNome)}</span>${e.ferramentaCod?`<span class="muted"> · ${esc(e.ferramentaCod)}</span>`:""}<br>
+    <span class="muted">Quem pegou: ${esc(e.pessoaNome)} · ${esc(e.operador||"")}</span><br>
+    <span class="muted">Pegou: ${fmt(e.dataSaida)}</span>
+    ${e.dataPrevista?`<br><span class="muted">Prazo: ${fmt(e.dataPrevista)}</span>`:""}
+    ${e.localSetor?`<br><span class="muted">Local: ${esc(e.localSetor)}</span>`:""}
+    ${e.obs?`<br><span class="muted">${esc(e.obs)}</span>`:""}${acoes}</div>`;
+}
+function viewHist(){
+  const list=[...db.emprestimos].sort((a,b)=>(b.dataSaida||"").localeCompare(a.dataSaida||""));
+  if(!list.length) return `<div class="card"><h2>Histórico</h2><p class="muted">Vazio.</p></div>`;
+  return `<div class="card"><h2>Histórico</h2>${list.map(e=>{
+    let op="Retirada", bg="var(--ret-bg)", fg="var(--ret)";
+    if(e.tipoFechamento==="devolucao"){op="Devolução";bg="var(--dev-bg)";fg="var(--dev)"}
+    else if(e.tipoFechamento==="dispensa"){op="Dispensa";bg="var(--outro-bg)";fg="var(--outro)"}
+    else if(e.tipoFechamento==="venda"||e.status==="venda"){op="Pedido (venda)";bg="var(--pedido-bg)";fg="var(--pedido)"}
+    const fecha=e.tipoFechamento==="dispensa"?"Baixa":e.tipoFechamento==="devolucao"?"Devolveu":"";
+    return `<div class="item"><span class="badge" style="background:${bg};color:${fg}">${op}</span> ${badgeFin(e.finalidade)} <strong>${esc(e.numero)}</strong><br>
+      ${esc(e.ferramentaNome)} · ${esc(e.pessoaNome)}<br><span class="muted">Pegou: ${fmt(e.dataSaida)}</span>
+      ${e.dataDevolucao&&fecha?`<br><span class="muted">${fecha}: ${fmt(e.dataDevolucao)}</span>`:""}</div>`;
+  }).join("")}</div>`;
+}
+function viewAtrasos(){
+  const list=db.emprestimos.filter(atrasado);
+  return `<div class="card"><h2>Atrasos</h2><p class="muted">Só empréstimo com prazo. Pedido (venda) não entra.</p>
+    ${list.length?list.map(cardEmp).join(""):`<p class="muted">Nenhum atraso neste conjunto de dados.</p>`}</div>`;
+}
+function viewFerr(){
+  return `<div class="card"><h2>Ferramentas</h2><div class="row"><div><label>Nome</label><input id="nFerr"></div><div><label>Código</label><input id="nCod"></div></div>
+    <p><button class="btn" id="btnAddFerr">Cadastrar</button></p>
+    ${db.ferramentas.length?`<table><tr><th>Nome</th><th>Código</th></tr>${db.ferramentas.map(t=>`<tr><td>${esc(t.nome)}</td><td>${esc(t.codigo||"—")}</td></tr>`).join("")}</table>`:`<p class="muted">Nenhuma ferramenta cadastrada.</p>`}</div>`;
+}
+function viewPessoas(){
+  return `<div class="card"><h2>Pessoas</h2><p class="muted">Nome cadastrado aqui aparece para qualquer login desta lista (e no outro PC se a nuvem estiver ligada).</p>
+    <label>Nome</label><input id="nPessoa"><p><button class="btn" id="btnAddPessoa">Cadastrar</button></p>
+    <div class="chips">${db.pessoas.map(p=>`<span class="chip">${esc(p.nome)}</span>`).join("")||`<span class="muted">Vazio</span>`}</div></div>`;
+}
+function viewUsers(){
+  return `<div class="card"><h2>Usuários</h2><p class="muted">Quem tem login vê tudo. PIN não é listado.</p>
+    <div class="row"><div><label>Nome</label><input id="nUser"></div><div><label>PIN</label><input id="nPin" type="password" inputmode="numeric"></div></div>
+    <p><button class="btn" id="btnAddUser">Cadastrar login</button></p>
+    <ul>${db.users.map(u=>`<li>${esc(u.nome)}</li>`).join("")}</ul>
+    <p><button class="btn danger" id="btnResetUsers">Apagar só os logins</button></p>
+    <p class="muted">Empréstimos, pessoas e ferramentas permanecem.</p></div>`;
+}
+function viewBackup(){
+  return `<div class="card"><h2>Backup</h2><p class="muted">Cópia pontual. Não substitui Ligar PCs.</p>
+    <p><button class="btn" id="btnDown">Baixar backup-ferramentas.json</button>
+    <button class="btn sec" id="btnUp">Importar JSON</button>
+    <input id="fileUp" type="file" accept="application/json" class="hide"></p></div>`;
+}
+function viewNuvem(){
+  return `<div class="card"><h2>Ligar PCs (Supabase)</h2>
+    <p class="muted">GitHub / HTML sozinho não sincroniza. Os dois PCs abrem o mesmo https, internet, e os três campos iguais. Não cole a chave anon dentro do arquivo no GitHub — só nesta tela.</p>
+    <label>Project URL (termina com supabase.co)</label>
+    <input id="nUrl" value="${esc(cloud.url)}" placeholder="https://xxxx.supabase.co">
+    <label>Chave anon (public)</label>
+    <input id="nAnon" value="${esc(cloud.anon)}" placeholder="eyJ...">
+    <label>Senha da oficina (sala)</label>
+    <input id="nSala" value="${esc(cloud.sala)}" placeholder="bancada-orkan">
+    <p><button class="btn" id="btnLigar">Salvar e ligar</button> <button class="btn sec" id="btnDesligar">Usar só este PC</button></p>
+    <p class="muted">SQL no Supabase (SQL Editor), uma vez:</p>
+    <pre>create table if not exists orkan_ferramentas (
+  sala text primary key,
+  dados jsonb not null default '{}'::jsonb,
+  updated_at bigint not null default 0
+);
+alter table orkan_ferramentas enable row level security;
+create policy "leitura" on orkan_ferramentas for select using (true);
+create policy "insert" on orkan_ferramentas for insert with check (true);
+create policy "update" on orkan_ferramentas for update using (true);</pre>
+    <p class="muted">Isto não é cofre. Quem tiver URL + anon + senha da oficina lê e grava. Estoque e OS continuam apps separados.</p></div>`;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function bindView(){
+  document.querySelectorAll("#chipsFin .chip").forEach(b=>b.onclick=()=>{
+    finSel=b.dataset.fin;
+    const prazo=document.getElementById("blocoPrazo");
+    if(prazo) prazo.classList.toggle("hide",finSel==="pedido");
+    document.querySelectorAll("#chipsFin .chip").forEach(x=>x.classList.toggle("on",x.dataset.fin===finSel));
+  });
+  document.querySelectorAll("#chipsPessoas .chip").forEach(b=>b.onclick=()=>{const inp=document.getElementById("fPessoa"); if(inp) inp.value=b.dataset.p});
+  const br=document.getElementById("btnRegistrar"); if(br) br.onclick=registrarSaida;
+  document.querySelectorAll("[data-dev]").forEach(b=>b.onclick=()=>fechar(b.dataset.dev,"devolucao"));
+  document.querySelectorAll("[data-disp]").forEach(b=>b.onclick=()=>fechar(b.dataset.disp,"dispensa"));
+  const bf=document.getElementById("btnAddFerr");
+  if(bf) bf.onclick=()=>{
+    const nome=document.getElementById("nFerr").value.trim(); const codigo=document.getElementById("nCod").value.trim();
+    if(!nome) return;
+    if(!db.ferramentas.some(t=>t.nome.toLowerCase()===nome.toLowerCase())) db.ferramentas.push({id:uid(),nome,codigo});
+    save(); render();
+  };
+  const bp=document.getElementById("btnAddPessoa");
+  if(bp) bp.onclick=()=>{addPessoaNome(document.getElementById("nPessoa").value); save(); render()};
+  const bu=document.getElementById("btnAddUser");
+  if(bu) bu.onclick=()=>{
+    const nome=document.getElementById("nUser").value.trim(); const pin=document.getElementById("nPin").value.trim();
+    if(!nome||pin.length<3) return;
+    if(db.users.some(u=>u.nome.toLowerCase()===nome.toLowerCase())) return;
+    db.users.push({id:uid(),nome,pin}); addPessoaNome(nome); save(); render();
+  };
+  const rst=document.getElementById("btnResetUsers");
+  if(rst) rst.onclick=()=>{
+    if(!confirm("Apagar todos os logins? A lista de ferramentas permanece.")) return;
+    db.users=[]; save(); document.getElementById("btnSair").click();
+  };
+  const bd=document.getElementById("btnDown");
+  if(bd) bd.onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+    a.download="backup-ferramentas.json"; a.click();
+  };
+  const bup=document.getElementById("btnUp"); const file=document.getElementById("fileUp");
+  if(bup&&file){ bup.onclick=()=>file.click();
+    file.onchange=()=>{ const f=file.files[0]; if(!f) return; const rd=new FileReader();
+      rd.onload=()=>{try{db=norm(JSON.parse(rd.result)); save(); render()}catch(e){alert("JSON inválido")}}; rd.readAsText(f); };
+  }
+  const lig=document.getElementById("btnLigar");
+  if(lig) lig.onclick=()=>{
+    cloud={url:document.getElementById("nUrl").value.trim().replace(/\/$/,""), anon:document.getElementById("nAnon").value.trim(), sala:slug(document.getElementById("nSala").value.trim())};
+    if(!cloud.url||!cloud.anon||!cloud.sala){alert("Preencha URL, chave anon e senha da oficina.");return}
+    localStorage.setItem(CLOUD_KEY,JSON.stringify(cloud));
+    nuvemEnviar(); nuvemPuxar(); pill(); render();
+  };
+  const des=document.getElementById("btnDesligar");
+  if(des) des.onclick=()=>{ cloud={url:"",anon:"",sala:""}; localStorage.setItem(CLOUD_KEY,JSON.stringify(cloud)); pill(); render(); };
+}
+function garantirFerramenta(nome,codigo){
+  let t=db.ferramentas.find(x=>x.nome.toLowerCase()===nome.toLowerCase());
+  if(!t){ t={id:uid(),nome,codigo}; db.ferramentas.push(t); }
+  else if(codigo&&!t.codigo) t.codigo=codigo;
+  return t;
+}
+function registrarSaida(){
+  const nome=document.getElementById("fNome").value.trim();
+  const codigo=document.getElementById("fCod").value.trim();
+  const pessoa=document.getElementById("fPessoa").value.trim();
+  const msg=document.getElementById("msgSaida");
+  if(!nome){msg.textContent="Informe a ferramenta.";return}
+  if(!pessoa){msg.textContent="Anote quem pegou.";return}
+  const t=garantirFerramenta(nome,codigo); addPessoaNome(pessoa);
+  const pedido=finSel==="pedido";
+  let prazoDias=null, dataPrevista=null;
+  if(!pedido){
+    prazoDias=parseInt(document.getElementById("fPrazo").value,10); if(!prazoDias||prazoDias<1) prazoDias=1;
+    const dt=new Date(); dt.setDate(dt.getDate()+prazoDias); dataPrevista=dt.toISOString();
+  }
+  db.emprestimos.push({
+    id:uid(), numero:proxNumero(), ferramentaId:t.id, ferramentaNome:t.nome, ferramentaCod:t.codigo||codigo||"",
+    pessoaNome:pessoa, finalidade:finSel, status:pedido?"venda":"aberto", tipoFechamento:pedido?"venda":null,
+    prazoDias, dataPrevista, dataSaida:nowISO(), dataDevolucao:null,
+    localSetor:document.getElementById("fLocal").value.trim(), estadoSaida:document.getElementById("fEstado").value,
+    obs:document.getElementById("fObs").value.trim(), operador:sessao.nome, updatedAt:Date.now()
+  });
+  save(); if(pedido) imprimir(db.emprestimos[db.emprestimos.length-1]); render();
+}
+function fechar(id,tipo){
+  const e=db.emprestimos.find(x=>x.id===id); if(!e||e.status!=="aberto") return;
+  e.status=tipo==="devolucao"?"devolvido":"dispensado"; e.tipoFechamento=tipo; e.dataDevolucao=nowISO(); e.updatedAt=Date.now();
+  save(); if(tipo==="devolucao") imprimir(e); render();
+}
+function imprimir(e){
+  const pedido=e.tipoFechamento==="venda"||e.status==="venda";
+  const titulo=pedido?"COMPROVANTE DE PEDIDO (VENDA)":"COMPROVANTE DE EMPRÉSTIMO";
+  const extra=e.dataDevolucao?`<p><b>Devolveu / baixa:</b> ${fmt(e.dataDevolucao)}</p>`:"";
+  document.getElementById("printArea").innerHTML=`<h1>ORKAN</h1><h2>${titulo}</h2>
+    <p><b>Número:</b> ${esc(e.numero)}</p><p><b>Ferramenta:</b> ${esc(e.ferramentaNome)} ${esc(e.ferramentaCod||"")}</p>
+    <p><b>Quem pegou:</b> ${esc(e.pessoaNome)}</p><p><b>Finalidade:</b> ${esc(fin(e.finalidade).nome)}</p>
+    <p><b>Pegou:</b> ${fmt(e.dataSaida)}</p>${e.dataPrevista?`<p><b>Prazo:</b> ${fmt(e.dataPrevista)}</p>`:""}${extra}
+    <p><b>Local:</b> ${esc(e.localSetor||"—")}</p><p><b>Estado na saída:</b> ${esc(e.estadoSaida||"—")}</p>
+    <p><b>Obs:</b> ${esc(e.obs||"—")}</p><p><b>Operador:</b> ${esc(e.operador||"")}</p>`;
+  window.print();
+}
+loadTema(); load(); pill();
+</script>
+</body>
+</html>
